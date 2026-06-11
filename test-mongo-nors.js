@@ -1,0 +1,13 @@
+const mongoose = require('mongoose');
+
+const uri = "mongodb://admin:admin123@ac-4s8u0ws-shard-00-00.vswnjgg.mongodb.net:27017,ac-4s8u0ws-shard-00-01.vswnjgg.mongodb.net:27017,ac-4s8u0ws-shard-00-02.vswnjgg.mongodb.net:27017/medhikaarts?ssl=true&authSource=admin&retryWrites=true&w=majority&appName=medhikaadmin";
+
+mongoose.connect(uri, { serverSelectionTimeoutMS: 5000 })
+  .then(() => {
+    console.log("SUCCESS WITH NO EXPLICIT REPLICA SET NAME!");
+    process.exit(0);
+  })
+  .catch(err => {
+    console.error("FAIL", err.message);
+    process.exit(1);
+  });
